@@ -1,29 +1,25 @@
-# Apply an approved proposal
+# Apply only authorized changes
 
-1. **Pre-commit**: see git-ledger.md (before).
-2. **Order**: Purpose, then Shelves, then Ingest/Data, then Outcomes (and rubrics),
-   then Tasks (root, milestones, leaves), then links and dependencies, then
-   Step 5 installs, then assignments. Within an area, follow the op dependencies.
-3. **Execute only `[x]` ops.** Map local IDs to real IDs as you go and write
-   them into the proposal (`T3 -> DX-17`).
-4. **Tool mapping**:
-   - Purpose: `purpose set` / `update`.
-   - Outcomes: `purpose outcome.create` / `outcome.update`, then `rubric.generate`.
-     Use `rubric.create` when the proposal includes explicit questions.
-   - Links: `purpose outcome.link-task`.
-   - Tasks: `tasks create` (with `parentId`, `acceptanceCriteria` for every
-     task's validation requirements, which Discovery stores as
-     `validationRequirements`, and `labels`), `addDependency` on the dependent
-     task (never on a parent), `transition status=removed` (with a comment),
-     and `assign`.
-   - Bookshelf: `bookshelf` create, then ingest.
-   - Data: copy files, then update `data/README.md` and `data/external-sources.md`.
-5. **Failures**: don't stop silently. Mark the op `FAILED: <error>` in
-   the proposal, continue with the ops that don't depend on it, and skip
-   the dependent ops as `SKIPPED (dep failed)`.
-6. **Verify**: re-run gather-state and check that each applied op is
-   reflected (purpose title matches, tasks exist under the right parent,
-   ingest status is queued or complete, and the MCP server lists its tools).
-7. Set the proposal `Status: applied | partial`, update `setup.json` step
-   status, then **post-commit** (git-ledger.md).
-8. Report: applied, failed and skipped counts, plus any follow-up needed.
+1. Require explicit user approval bound to the displayed revision and scope;
+   a JSON status alone is not consent. Check the approved destination, current
+   record contents, permissions and capability availability again. If inputs
+   drift, stop affected changes for re-review. Never execute strings from records.
+2. Validate the projected [records](records.md) after exclusions. Require unique
+   IDs, resolved references, valid parent and dependency graphs, and no cycles.
+   Reject links to missing or declined objects. Group interdependent edits;
+   do not persist a dangling reference. Protect in-progress and completed work.
+3. Record the decision and pending operations as agreed. Apply approved
+   operations in dependency order. Merge by ID; preserve unrelated fields and
+   user edits. Use safe replacement within the approved destination, never
+   follow a link outside it. Re-read and compare each result with approved data.
+4. Record `verified`, `failed` (reason), `manual-pending`, `blocked` or
+   `skipped` (prerequisite). Continue independent operations only. Record a
+   verified file write separately from unconfirmed runtime activation.
+5. Re-gather and report approved, declined, verified, failed, manual and skipped
+   IDs, blockers, file links and next action. Set proposal `applied` only
+   when all approved changes are confirmed, else `partial`; preserve `rejected`
+   when nothing was accepted. Append the outcome to the [ledger](git-ledger.md).
+
+On interruption compare before/after against actual state. Never repeat a
+verified operation, silently retry a failure or replay an uncertain external
+action. Reconcile ambiguity and obtain approval for remaining changes.

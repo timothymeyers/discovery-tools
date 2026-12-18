@@ -1,63 +1,43 @@
 ---
 name: discovery-define-outcomes
 description: |
-  Cross-domain / Research methodology — Draft, tighten, add, or supersede the
-  measurable Outcomes (and draft rubrics) of a Microsoft Discovery project.
-  Outcomes are derived from the Purpose, project documents, and user goals;
-  each gets a type, evidence criterion, source citation, and rubric. Never
-  deletes: replaced outcomes are marked superseded. USE FOR: 'define
-  outcomes', 'what are my success criteria', 'tighten my outcomes', 'add an
-  outcome', 'these outcomes are vague', 'replace outcome X', 'generate
-  rubrics for my outcomes'. DO NOT USE FOR: grading outcomes (use the
-  purpose tool grade.*), full project setup (use discovery-project-setup),
-  or task planning (use discovery-work-breakdown).
+  Cross-domain / Research methodology and experiment design — Use when
+  defining or revising research outcomes, success criteria, evidence
+  thresholds, evaluation rubrics or replacements for obsolete goals.
+license: MIT
 metadata:
-  version: "0.1.0"
+  version: "1.0.0"
   category: "Cross-domain"
   subfield: "Research methodology and experiment design"
 ---
 
-# discovery-define-outcomes
+# Define independently assessable results
 
-## Modes
-- **Proposal-only** (called by `discovery-project-setup`): return ops in
-  that skill's proposal format and stop. Do not mutate.
-- **Standalone**: gather, propose, approve, apply using
-  `../discovery-project-setup/references/{gather-state,proposal-format,apply,git-ledger,retirement}.md`.
-  Ask questions as plain chat, not the question modal.
+Follow the [shared adapter](../discovery-project-setup/references/discovery-capabilities.md)
+and [JSON records](../discovery-project-setup/references/records.md).
+Use the draft purpose, supplied evidence and user goals or gather approved
+records. If the question is missing, clarify it rather than inventing scope.
+Return proposed `outcomes.json` operations without writes when composing a
+plan. Standalone changes use the shared approval and verification cycle.
 
-## Inputs
-Purpose (`purpose_read get`), current outcomes (`outcome.list`), staged or
-ingested documents, and the user's stated goals.
+1. Draft distinct results, not activities. Four or five is a starting point,
+   never a quota. Classify each as Artifact, Measurement, Decision, Knowledge
+   or Capability. Explain links to the purpose with traceable citations.
+2. Specify what evidence would demonstrate or contradict the result. Name
+   the artifact, applicable baseline, metric, units, thresholds and uncertainty.
+   Separate scientific validity from administrative delivery. Record external
+   validation as a dependency with an owner, not an available local operation.
+3. Embed a rubric, normally two to four independently checkable questions
+   with IDs, required answers or explicit scale and passing rules. Mark unknown
+   criteria `TBD`, numeric values `null`; flag them for clarification, never
+   infer a passing score. A null finding can meet a well-designed research goal.
+4. Show keep, create, before/after update or [supersession](../discovery-project-setup/references/retirement.md)
+   with reasons and affected work links. Preserve graded versions; a changed
+   scientific criterion requires a replacement, not rewriting past evidence.
 
-## Drafting rules
-- **Count:** default 4–5. Go up to 10 only when the material clearly
-  supports distinct, separately verifiable results. Exclude `[Superseded]`
-  outcomes from the count. Over 10 means split the project or merge outcomes;
-  say which.
-- **Type**, one of: `Artifact` (a thing produced), `Measurement` (a
-  quantified result), `Decision` (a choice made with evidence), `Knowledge`
-  (a finding or answer), `Capability` (something that now works).
-- **Each outcome has:**
-  - a title: a short result statement, not an activity ("Validated N-1
-    screen on synthetic grid", not "Run N-1 screen")
-  - evidence: what artifact or measurement shows it's done, with a threshold
-    when one exists (use LaTeX for quantities, e.g. $\le 5\%$)
-  - a source citation: the document section or the user's words
-  - a rubric draft: 2–4 questions, `yesNo` or `scale`, and passing criteria
-- **Quality checks**, applied before proposing. Flag outcomes that fail them:
-  - Verifiable by someone other than the author?
-  - Distinct from the other outcomes, with no overlap?
-  - Achievable inside this workspace (no wet-lab, procurement, or hiring)?
-  - Does the evidence name a concrete artifact or number?
-- Missing thresholds: write `TBD` and add a question rather than inventing one.
+## Red flags
 
-## Update mode
-Compare the new information with the current outcomes and emit `KEEP`, `UPDATE`
-(show before -> after), `CREATE`, or `SUPERSEDE` (per retirement.md, including
-task re-links). Every non-KEEP op quotes the new information that motivates it.
-
-## Output
-Proposal ops under `## Outcomes`. Rubrics are applied after their outcome
-exists: `rubric.create` when the proposal includes questions, otherwise
-`rubric.generate`.
+| Temptation | Correction |
+|---|---|
+| Infer a target from a convenient example | Ask for support or leave it unresolved. |
+| Count a submitted file as scientific validation | Specify its necessary evidence and checks. |
