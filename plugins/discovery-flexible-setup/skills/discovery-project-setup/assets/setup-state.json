@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "title": "Project setup",
+  "current": 1,
+  "next": "Describe the research question or share a proposal.",
+  "stages": [
+    {"status": "Pending", "detail": "Define the research question, scope and constraints."},
+    {"status": "Pending", "detail": "Identify documents, datasets and access requirements."},
+    {"status": "Pending", "detail": "Agree on measurable outcomes and evaluation criteria."},
+    {"status": "Pending", "detail": "Review dependencies, deliverables and checkpoints."},
+    {"status": "Pending", "detail": "Check available agents and missing capabilities."},
+    {"status": "Pending", "detail": "Confirm readiness and outstanding actions."}
+  ],
+  "attention": [],
+  "inventory": [],
+  "changes": []
+}
